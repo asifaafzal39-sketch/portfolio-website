@@ -11,6 +11,6 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
 
 [[headers]]
-  for = "/assets/cv/*"
+  for = "/assets/cv.pdf"
   [headers.values]
     Content-Disposition = "attachment"

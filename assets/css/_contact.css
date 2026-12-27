@@ -220,70 +220,8 @@
   line-height: 1.55;
 }
 
-/* ── Cloudflare Turnstile Verification Badge ─────────────────────────────── */
-.cloudflare-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  background-color: #fafafa;
-  border: 1px solid #e2e8f0;
-  border-radius: 4px;
-  padding: 8px 12px;
-  max-width: 250px;
-  user-select: none;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-}
-
-.cf-left {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.cf-check-icon svg {
-  width: 22px;
-  height: 22px;
-  display: block;
-}
-
-.cf-status {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: #1e293b;
-  font-family: var(--font-body);
-}
-
-.cf-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-}
-
-.cf-brand {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.cf-logo {
-  width: 22px;
-  height: 14px;
-  display: block;
-}
-
-.cf-brand-name {
-  font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: #1e293b;
-  line-height: 1;
-}
-
-.cf-links {
-  font-size: 0.58rem;
-  color: #64748b;
-  line-height: 1;
-  margin-top: 2px;
+.form-honeypot {
+  display: none;
 }
 
 /* ── Blue Send Message Button ────────────────────────────────────────────── */

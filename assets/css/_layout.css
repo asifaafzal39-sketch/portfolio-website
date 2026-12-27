@@ -68,8 +68,8 @@ section:nth-of-type(even) {
   background-color: var(--color-surface-2);
 }
 
-/* ── Scroll-reveal animation classes ─────────────────────────────────────── */
-.reveal {
+/* ── Scroll-reveal animation classes (progressive enhancement: visible if JS is off) ── */
+.js .reveal {
   opacity: 0;
   transform: translateY(28px);
   transition:
@@ -77,12 +77,12 @@ section:nth-of-type(even) {
     transform var(--transition-slow);
 }
 
-.reveal.visible {
+.js .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-.reveal-left {
+.js .reveal-left {
   opacity: 0;
   transform: translateX(-28px);
   transition:
@@ -90,12 +90,12 @@ section:nth-of-type(even) {
     transform var(--transition-slow);
 }
 
-.reveal-left.visible {
+.js .reveal-left.visible {
   opacity: 1;
   transform: translateX(0);
 }
 
-.reveal-right {
+.js .reveal-right {
   opacity: 0;
   transform: translateX(28px);
   transition:
@@ -103,7 +103,7 @@ section:nth-of-type(even) {
     transform var(--transition-slow);
 }
 
-.reveal-right.visible {
+.js .reveal-right.visible {
   opacity: 1;
   transform: translateX(0);
 }

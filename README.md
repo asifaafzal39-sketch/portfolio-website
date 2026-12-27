@@ -1,8 +1,8 @@
 # Asifa Afzal — Portfolio Website
 
-Personal portfolio website for **Asifa Afzal**, Software Engineer & Backend Developer based in Faisalabad, Pakistan.
+Personal portfolio website for **Asifa Afzal**, Software Engineer | Backend Developer | AI/ML based in Faisalabad, Pakistan.
 
-Live URL: _(add Netlify URL after deployment)_
+Live URL: https://asifaafzal.netlify.app/ _(verify against your real Netlify site URL)_
 
 ---
 
@@ -10,9 +10,10 @@ Live URL: _(add Netlify URL after deployment)_
 
 | Layer               | Technology                                                         |
 | ------------------- | ------------------------------------------------------------------ |
-| **Structure**       | HTML5 (semantic markup)                                            |
+| **Structure**       | HTML5 (semantic markup — all content readable without JS)          |
 | **Styling**         | CSS3 (custom properties, grid, flexbox, responsive)                |
 | **Interactions**    | Vanilla JavaScript (ES6 modules)                                   |
+| **Forms**           | Netlify Forms (with honeypot spam field)                           |
 | **Package manager** | npm (dev tooling only — zero runtime dependencies)                 |
 | **Hosting**         | [Netlify](https://netlify.com) — continuous deployment from GitHub |
 
@@ -34,45 +35,47 @@ Live URL: _(add Netlify URL after deployment)_
 ```
 portfolio_website/
 │
-├── index.html              # Single page — all sections
-├── package.json            # Dev tooling only
-├── netlify.toml            # Netlify build + header config
-├── README.md               # This file
+├── index.html                    # Single page — all sections & static content
+├── sitemap.xml                   # Search engine sitemap
+├── robots.txt                    # Crawler directives & sitemap reference
+├── package.json                  # Dev tooling only
+├── netlify.toml                  # Netlify build + HTTP header config
+├── README.md                     # This file
 │
-├── assets/
-│   ├── css/
-│   │   ├── main.css        # Imports all CSS partials
-│   │   ├── _variables.css  # Design tokens (colors, fonts, spacing)
-│   │   ├── _reset.css      # CSS reset / normalize
-│   │   ├── _layout.css     # Global layout, containers, breakpoints
-│   │   ├── _navbar.css     # Navigation bar
-│   │   ├── _hero.css       # Hero section
-│   │   ├── _about.css      # About Me section
-│   │   ├── _skills.css     # Skills grid
-│   │   ├── _projects.css   # Project cards
-│   │   ├── _experience.css # Experience timeline
-│   │   ├── _education.css  # Education section
-│   │   ├── _contact.css    # Contact section
-│   │   ├── _footer.css     # Footer
-│   │   └── _utilities.css  # Buttons, tags, back-to-top, shared
-│   │
-│   ├── js/
-│   │   ├── main.js         # Entry point — imports all modules
-│   │   ├── nav.js          # Hamburger menu + active-link scroll spy
-│   │   └── scroll.js       # Smooth scroll + back-to-top button
-│   │
-│   ├── data/
-│   │   ├── projects.js     # Project content (title, tags, desc, links)
-│   │   ├── skills.js       # Skill categories + icon identifiers
-│   │   └── experience.js   # Experience timeline data
-│   │
-│   ├── images/
-│   │   ├── profile.jpg     # PENDING — profile photo
-│   │   ├── favicon.png     # Site favicon
-│   │   └── og-image.jpg    # PENDING — social share image
-│   │
-│   └── cv/
-│       └── asifa-afzal-cv.pdf  # PENDING — CV/Resume PDF
+└── assets/
+    ├── cv.pdf                    # Downloadable CV/Resume PDF
+    │
+    ├── css/
+    │   ├── main.css              # Imports Google Fonts + all CSS partials
+    │   ├── _variables.css        # Design tokens (colors, fonts, spacing)
+    │   ├── _reset.css            # CSS reset / normalize
+    │   ├── _layout.css           # Global layout, containers, breakpoints, reveal animations
+    │   ├── _utilities.css        # Buttons, tags, back-to-top, shared helpers
+    │   ├── _navbar.css           # Navigation bar & mobile menu
+    │   ├── _hero.css             # Hero section
+    │   ├── _about.css            # About Me section
+    │   ├── _skills.css           # Skills grid
+    │   ├── _projects.css         # Project cards
+    │   ├── _experience.css       # Experience timeline
+    │   ├── _education.css        # Education section
+    │   ├── _contact.css          # Contact section & Netlify form
+    │   └── _footer.css           # Footer
+    │
+    ├── js/
+    │   ├── main.js               # Entry point — icon fallbacks, Netlify form submit, init
+    │   ├── nav.js                # Hamburger menu + active-link scroll spy
+    │   └── scroll.js             # Scroll-reveal observer + back-to-top button
+    │
+    └── images/
+        ├── profile.webp          # Optimized profile photo (680×680 WebP)
+        ├── favicon-48.png        # 48×48 PNG favicon
+        ├── apple-touch-icon.png  # 180×180 PNG touch icon
+        ├── og-image.jpg          # 1200×630 Open Graph / Twitter share image
+        └── projects/
+            ├── securevault.jpg
+            ├── student-performance-predictor.jpg
+            ├── web-scraper-project.jpg
+            └── website-traffic-analysis.jpg
 ```
 
 ---
@@ -90,6 +93,8 @@ npm run dev
 npm run format
 ```
 
+> **Note:** Netlify Forms submissions (`POST /`) only succeed when deployed on Netlify. Locally, submitting the form shows the fallback error message with the email address.
+
 ---
 
 ## Deployment
@@ -106,30 +111,14 @@ Every pull request gets a **deploy preview URL** automatically.
 
 ---
 
-## Adding Content Later (Maintenance)
+## Updating Content
 
-### Add a project GitHub link
+All portfolio content lives directly in `index.html` so it stays readable and indexable even with JavaScript disabled.
 
-1. Open `assets/data/projects.js`
-2. Find the project object and change `githubUrl: null` to the real URL
-3. Push → Netlify auto-deploys in ~30 seconds
-
-### Add a project screenshot
-
-1. Drop the image in `assets/images/projects/`
-2. Update `imageUrl` in the project object in `projects.js`
-3. Push
-
-### Add profile photo
-
-1. Replace `assets/images/profile.jpg`
-2. Push
-
-### Add CV
-
-1. Drop PDF in `assets/cv/asifa-afzal-cv.pdf`
-2. Remove the `disabled` attribute from the Download CV button in `index.html`
-3. Push
+- **Add/edit a skill, project, or experience item:** edit the corresponding `<section>` in `index.html`.
+- **Add Spice Garden screenshot:** place `assets/images/projects/spice-garden.jpg` and add a `<div class="project-image">` block with `<img>` (`width`, `height`, `loading="lazy"`, `decoding="async"`) inside the Spice Garden `<article class="project-card">`.
+- **Update CV:** replace `assets/cv.pdf`.
+- **Update live URL (if different):** replace `https://asifaafzal.netlify.app/` in `index.html`, `sitemap.xml`, `robots.txt`, and regenerate `assets/images/og-image.jpg`.
 
 ---
 
