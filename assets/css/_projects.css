@@ -49,6 +49,12 @@
   object-fit: cover;
 }
 
+/* Keep Spice Garden screenshot fully visible inside the 16:9 box */
+.project-image img.project-image-contain {
+  object-fit: contain;
+  background-color: #fbf5e8;
+}
+
 /* Coming-soon placeholder state */
 .project-image-placeholder {
   position: absolute;
