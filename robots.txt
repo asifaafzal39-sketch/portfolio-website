@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://asifaafzal.netlify.app/sitemap.xml
+Sitemap: https://asifa-afzal.netlify.app/sitemap.xml

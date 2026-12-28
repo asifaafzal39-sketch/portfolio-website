@@ -1,8 +1,8 @@
 # Asifa Afzal — Portfolio Website
 
-Personal portfolio website for **Asifa Afzal**, Software Engineer | Backend Developer | AI/ML based in Faisalabad, Pakistan.
+Personal portfolio website for **Asifa Afzal**, Software Engineer | Full Stack Developer | AI/ML based in Faisalabad, Pakistan.
 
-Live URL: https://asifaafzal.netlify.app/ _(verify against your real Netlify site URL)_
+Live URL: https://asifa-afzal.netlify.app/
 
 ---
 
@@ -73,6 +73,7 @@ portfolio_website/
         ├── og-image.jpg          # 1200×630 Open Graph / Twitter share image
         └── projects/
             ├── securevault.jpg
+            ├── spice-garden.jpg
             ├── student-performance-predictor.jpg
             ├── web-scraper-project.jpg
             └── website-traffic-analysis.jpg
@@ -116,9 +117,8 @@ Every pull request gets a **deploy preview URL** automatically.
 All portfolio content lives directly in `index.html` so it stays readable and indexable even with JavaScript disabled.
 
 - **Add/edit a skill, project, or experience item:** edit the corresponding `<section>` in `index.html`.
-- **Add Spice Garden screenshot:** place `assets/images/projects/spice-garden.jpg` and add a `<div class="project-image">` block with `<img>` (`width`, `height`, `loading="lazy"`, `decoding="async"`) inside the Spice Garden `<article class="project-card">`.
 - **Update CV:** replace `assets/cv.pdf`.
-- **Update live URL (if different):** replace `https://asifaafzal.netlify.app/` in `index.html`, `sitemap.xml`, `robots.txt`, and regenerate `assets/images/og-image.jpg`.
+- **Update live URL (if different):** replace `https://asifa-afzal.netlify.app/` in `index.html`, `sitemap.xml`, `robots.txt`, and regenerate `assets/images/og-image.jpg`.
 
 ---
 
